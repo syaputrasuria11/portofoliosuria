@@ -35,12 +35,12 @@ export default function DraggableIdCard() {
   const [flipped, setFlipped] = useState(false);
 
   const updateStraps = useCallback(() => {
-    const { w, h, parentW } = size.current;
-    const anchorX = parentW / 2;
-    const anchorY = 10;
-    const topY = position.current.y + 6;
-    const leftX = position.current.x + 18;
-    const rightX = position.current.x + w - 18;
+    const { w } = size.current;
+    const anchorX = 24;
+    const anchorY = 12;
+    const topY = position.current.y + 4;
+    const leftX = position.current.x + 30;
+    const rightX = position.current.x + w - 30;
 
     for (const line of [strapARef.current, strapBRef.current]) {
       if (!line) continue;
@@ -145,9 +145,32 @@ export default function DraggableIdCard() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[29] h-full w-full overflow-visible"
       >
-        <line ref={strapARef} stroke="#F3EEE5" strokeOpacity="0.75" strokeWidth="2" />
-        <line ref={strapBRef} stroke="#F3EEE5" strokeOpacity="0.75" strokeWidth="2" />
-        <circle ref={hookRef} r="5" fill="none" stroke="#FF4D2E" strokeWidth="2" />
+        <defs>
+          <pattern
+            id="strapPattern"
+            width="16"
+            height="16"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(45)"
+          >
+            <rect width="16" height="16" fill="#7A1F28" />
+            <rect width="6" height="16" fill="#A8323E" />
+            <rect x="11" width="2" height="16" fill="#E8C9A0" opacity="0.75" />
+          </pattern>
+        </defs>
+        <line
+          ref={strapARef}
+          stroke="url(#strapPattern)"
+          strokeWidth="12"
+          strokeLinecap="round"
+        />
+        <line
+          ref={strapBRef}
+          stroke="url(#strapPattern)"
+          strokeWidth="12"
+          strokeLinecap="round"
+        />
+        <circle ref={hookRef} r="7" fill="#11100E" stroke="#A8323E" strokeWidth="3" />
       </svg>
 
       <div
@@ -161,6 +184,8 @@ export default function DraggableIdCard() {
         onPointerCancel={handlePointerUp}
         className="absolute left-0 top-0 z-30 h-[274px] w-[210px] touch-none select-none [perspective:1000px] cursor-grab active:cursor-grabbing"
       >
+        <span className="pointer-events-none absolute left-[30px] top-[2px] z-10 h-3 w-3 rounded-full border-2 border-cream bg-ink" />
+        <span className="pointer-events-none absolute right-[30px] top-[2px] z-10 h-3 w-3 rounded-full border-2 border-cream bg-ink" />
         <div
           className="relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d]"
           style={{ transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
