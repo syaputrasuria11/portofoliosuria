@@ -143,7 +143,7 @@ Tested home and project pages at 320, 360, 375, 390, 412 and 430 wide phones, ph
 ## Round 11: Favicon and app icons
 
 - The tab icon was blank because icon-192, icon-512 and apple-touch-icon were flat cream squares, and metadata also pointed at the old logo.webp.
-- New mark: serif A with a vermilion dot on warm black. Added src/app/icon.png, apple-icon.png and favicon.ico (Next serves them automatically), refreshed the public PNGs, and added a padded maskable icon for the manifest.
+- New mark: serif S with a vermilion dot on warm black. Added src/app/icon.png, apple-icon.png and favicon.ico (Next serves them automatically), refreshed the public PNGs, and added a padded maskable icon for the manifest.
 - Removed the old logo.webp and the manual icons block in metadata.
 
 ## Round 12: Contact form
