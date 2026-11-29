@@ -10,10 +10,8 @@ import { learningItems } from '@/lib/learning';
 
 const About = () => {
   const headingWords = [
-    { t: 'Siapa' },
-    { t: 'di', serif: true },
-    { t: 'balik' },
-    { t: 'kode' },
+    { t: 'Tentang' },
+    { t: 'Saya', serif: true },
   ];
   const descriptionText =
     'Seorang pengembang web dari Indonesia yang suka membangun hal-hal yang benar-benar digunakan orang setiap hari.';
@@ -221,9 +219,8 @@ const About = () => {
           <div ref={tableRef} className="pt-12 md:pt-20 border-t border-white/10">
             <div className="mb-12 text-center md:mb-20">
               <h3 className="font-display text-[clamp(2.5rem,7vw,6.5rem)] font-semibold tracking-[-0.045em] leading-[0.95] text-light">
-                <span className="experience-word inline-block overflow-hidden align-top"><span className="block">Perjalanan</span></span>{' '}
-                <span className="experience-word inline-block overflow-hidden align-top"><span className="serif-accent block normal-case tracking-[-0.05em] text-accent">sejauh</span></span>{' '}
-                <span className="experience-word inline-block overflow-hidden align-top"><span className="block">ini.</span></span>
+                <span className="experience-word inline-block overflow-hidden align-top"><span className="block">Learning</span></span>{' '}
+                <span className="experience-word inline-block overflow-hidden align-top"><span className="serif-accent block normal-case tracking-[-0.05em] text-accent">Journey</span></span>
               </h3>
             </div>
 

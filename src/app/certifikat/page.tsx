@@ -69,7 +69,7 @@ export default function CertifikatPage() {
           <div className="mt-14 flex flex-col items-start gap-6 border-t border-ink/10 pt-10 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-xl text-sm leading-relaxed text-warm">
               Ingin melihat perjalanan singkatnya langsung di halaman Tentang? Kembali ke beranda
-              dan gulir ke bagian Siapa di balik kode.
+              dan gulir ke bagian Tentang Saya.
             </p>
             <Link
               href="/"
