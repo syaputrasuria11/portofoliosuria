@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="supabase-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3ECF8E"/>
+      <stop offset="100%" stop-color="#249361"/>
+    </linearGradient>
+  </defs>
+  <path d="M53 5 10 55c-3 3.4-.7 8.7 3.9 8.7h29.4L35 95c-.8 4.3 4.6 6.6 7.2 3.1L91 43.6c3.2-4.2.3-10.3-5.1-10.3H55.7L60 8.2C60.8 3.9 56.1 1.7 53 5Z" fill="url(#supabase-grad)"/>
+</svg>
