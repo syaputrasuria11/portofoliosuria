@@ -10,7 +10,7 @@ import { site } from '@/lib/site';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 
 import HeroAurora from '@/components/canvas/HeroAurora';
-import HeroSpiderReveal from '@/components/home/HeroSpiderReveal';
+import DraggableIdCard from '@/components/home/DraggableIdCard';
 
 const RoleTicker = () => {
   const roles = site.roles;
@@ -314,7 +314,7 @@ const HomeBanner = () => {
               aria-hidden="true"
               className="absolute inset-0 z-[1] bg-gradient-to-b from-cream/60 via-cream/35 to-cream/60"
             />
-            <HeroSpiderReveal />
+            <DraggableIdCard />
             <h1
               ref={nameRef}
               aria-label={`Welcome to my porto ${site.name}`}

@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
-import { site } from '@/lib/site';
+import Image from 'next/image';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { site, socials } from '@/lib/site';
 
 interface DragState {
   active: boolean;
@@ -11,11 +12,16 @@ interface DragState {
   originY: number;
   maxX: number;
   maxY: number;
+  moved: number;
 }
 
 export default function DraggableIdCard() {
   const cardRef = useRef<HTMLDivElement>(null);
-  const position = useRef({ x: 24, y: 72 });
+  const strapARef = useRef<SVGLineElement>(null);
+  const strapBRef = useRef<SVGLineElement>(null);
+  const hookRef = useRef<SVGCircleElement>(null);
+  const position = useRef({ x: 0, y: 78 });
+  const size = useRef({ w: 210, h: 274, parentW: 0, parentH: 0 });
   const drag = useRef<DragState>({
     active: false,
     startX: 0,
@@ -24,45 +30,81 @@ export default function DraggableIdCard() {
     originY: 0,
     maxX: 0,
     maxY: 0,
+    moved: 0,
   });
+  const [flipped, setFlipped] = useState(false);
+
+  const updateStraps = useCallback(() => {
+    const { w, h, parentW } = size.current;
+    const anchorX = parentW / 2;
+    const anchorY = 10;
+    const topY = position.current.y + 6;
+    const leftX = position.current.x + 18;
+    const rightX = position.current.x + w - 18;
+
+    for (const line of [strapARef.current, strapBRef.current]) {
+      if (!line) continue;
+      line.setAttribute('x1', String(anchorX));
+      line.setAttribute('y1', String(anchorY));
+    }
+    strapARef.current?.setAttribute('x2', String(leftX));
+    strapARef.current?.setAttribute('y2', String(topY));
+    strapBRef.current?.setAttribute('x2', String(rightX));
+    strapBRef.current?.setAttribute('y2', String(topY));
+    hookRef.current?.setAttribute('cx', String(anchorX));
+    hookRef.current?.setAttribute('cy', String(anchorY));
+  }, []);
 
   const applyPosition = useCallback(() => {
     const el = cardRef.current;
     if (!el) return;
-    const tilt = drag.current.active ? -3 : 2;
+    const tilt = drag.current.active ? -4 : 2;
     el.style.transform = `translate3d(${position.current.x}px, ${position.current.y}px, 0) rotate(${tilt}deg)`;
-  }, []);
+    updateStraps();
+  }, [updateStraps]);
 
   useEffect(() => {
     const el = cardRef.current;
     const parent = el?.parentElement;
     if (!el || !parent) return;
-    const pr = parent.getBoundingClientRect();
-    position.current = {
-      x: 24,
-      y: Math.min(72, Math.max(0, pr.height - el.offsetHeight - 16)),
+
+    const measure = () => {
+      const pr = parent.getBoundingClientRect();
+      const cr = el.getBoundingClientRect();
+      size.current = { w: cr.width, h: cr.height, parentW: pr.width, parentH: pr.height };
+      const maxX = Math.max(0, pr.width - cr.width);
+      const maxY = Math.max(0, pr.height - cr.height);
+      drag.current.maxX = maxX;
+      drag.current.maxY = maxY;
+      position.current = {
+        x: Math.min(maxX, Math.max(0, (pr.width - cr.width) / 2)),
+        y: Math.min(maxY, 78),
+      };
+      el.style.transition = 'transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1)';
+      applyPosition();
     };
-    el.style.transition = 'transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1)';
-    applyPosition();
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(parent);
+    return () => observer.disconnect();
   }, [applyPosition]);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     event.preventDefault();
     event.stopPropagation();
     const el = cardRef.current;
-    const parent = el?.parentElement;
-    if (!el || !parent) return;
+    if (!el) return;
 
-    const pr = parent.getBoundingClientRect();
-    const cr = el.getBoundingClientRect();
     drag.current = {
       active: true,
       startX: event.clientX,
       startY: event.clientY,
       originX: position.current.x,
       originY: position.current.y,
-      maxX: Math.max(0, pr.width - cr.width),
-      maxY: Math.max(0, pr.height - cr.height),
+      maxX: drag.current.maxX,
+      maxY: drag.current.maxY,
+      moved: 0,
     };
     el.setPointerCapture(event.pointerId);
     el.style.transition = 'none';
@@ -75,9 +117,11 @@ export default function DraggableIdCard() {
     event.stopPropagation();
     const dx = event.clientX - drag.current.startX;
     const dy = event.clientY - drag.current.startY;
-    const x = Math.min(drag.current.maxX, Math.max(0, drag.current.originX + dx));
-    const y = Math.min(drag.current.maxY, Math.max(0, drag.current.originY + dy));
-    position.current = { x, y };
+    drag.current.moved = Math.max(drag.current.moved, Math.hypot(dx, dy));
+    position.current = {
+      x: Math.min(drag.current.maxX, Math.max(0, drag.current.originX + dx)),
+      y: Math.min(drag.current.maxY, Math.max(0, drag.current.originY + dy)),
+    };
     applyPosition();
   };
 
@@ -91,49 +135,96 @@ export default function DraggableIdCard() {
     el.style.zIndex = '30';
     el.style.transition = 'transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1)';
     applyPosition();
+
+    if (drag.current.moved < 8) setFlipped((value) => !value);
   };
 
   return (
-    <div
-      ref={cardRef}
-      role="button"
-      tabIndex={0}
-      aria-label="Kartu identitas Suria. Geser untuk memindahkan kartu."
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
-      className="absolute left-0 top-0 w-[192px] touch-none select-none rounded-2xl border border-white/20 bg-[#11100E]/90 p-3 text-cream shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md cursor-grab active:cursor-grabbing"
-    >
-      <div className="flex items-center gap-2.5">
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent font-display text-sm font-bold text-ink">
-          SM
-        </div>
-        <div className="min-w-0">
-          <p className="truncate font-display text-[11px] font-semibold leading-tight">{site.name}</p>
-          <p className="mt-0.5 truncate font-mono text-[8px] uppercase tracking-[0.16em] text-cream/60">
-            Pengembang Full Stack
-          </p>
-        </div>
-      </div>
-      <div className="mt-3 h-px bg-white/15" />
-      <div className="mt-2.5 flex items-end justify-between gap-2">
-        <div>
-          <p className="font-mono text-[7px] uppercase tracking-[0.22em] text-cream/45">ID Portofolio</p>
-          <p className="mt-0.5 font-mono text-[11px] tracking-[0.18em] text-cream">2026-SM</p>
-        </div>
+    <>
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[29] h-full w-full overflow-visible"
+      >
+        <line ref={strapARef} stroke="#F3EEE5" strokeOpacity="0.75" strokeWidth="2" />
+        <line ref={strapBRef} stroke="#F3EEE5" strokeOpacity="0.75" strokeWidth="2" />
+        <circle ref={hookRef} r="5" fill="none" stroke="#FF4D2E" strokeWidth="2" />
+      </svg>
+
+      <div
+        ref={cardRef}
+        role="button"
+        tabIndex={0}
+        aria-label="Kartu identitas Suria. Geser untuk memindahkan, ketuk untuk membalik."
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className="absolute left-0 top-0 z-30 h-[274px] w-[210px] touch-none select-none [perspective:1000px] cursor-grab active:cursor-grabbing"
+      >
         <div
-          aria-hidden="true"
-          className="h-6 w-14 opacity-70"
-          style={{
-            backgroundImage:
-              'repeating-linear-gradient(90deg, #F3EEE5 0 1px, transparent 1px 3px, #F3EEE5 3px 5px, transparent 5px 7px)',
-          }}
-        />
+          className="relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d]"
+          style={{ transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
+        >
+          {/* Depan kartu */}
+          <div className="absolute inset-0 overflow-hidden rounded-2xl border border-white/25 bg-[#F3EEE5] text-ink shadow-[0_28px_70px_-24px_rgba(0,0,0,0.85)] [backface-visibility:hidden]">
+            <div className="h-2 bg-accent" />
+            <div className="relative mx-3 mt-3 h-[122px] overflow-hidden rounded-xl bg-[#E3DACA]">
+              <Image
+                src="/images/suria-id-photo.png"
+                alt="Foto Suria Syaputra Margolang"
+                fill
+                sizes="210px"
+                className="object-contain object-top"
+              />
+            </div>
+            <div className="px-4 pt-3">
+              <p className="font-display text-[15px] font-semibold leading-tight tracking-[-0.03em]">
+                {site.name}
+              </p>
+              <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-ink/55">
+                Pengembang Full Stack
+              </p>
+              <div className="mt-3 flex items-center justify-between border-t border-ink/15 pt-2.5">
+                <span className="font-mono text-[9px] tracking-[0.16em] text-ink/70">ID 2026-SM</span>
+                <span className="rounded-full bg-ink px-2 py-0.5 font-mono text-[8px] uppercase tracking-widest text-cream">
+                  Aktif
+                </span>
+              </div>
+            </div>
+            <p className="absolute inset-x-0 bottom-2 text-center font-mono text-[8px] uppercase tracking-[0.16em] text-ink/45">
+              Ketuk untuk balik
+            </p>
+          </div>
+
+          {/* Belakang kartu */}
+          <div className="absolute inset-0 overflow-hidden rounded-2xl border border-white/20 bg-[#11100E] text-cream shadow-[0_28px_70px_-24px_rgba(0,0,0,0.85)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
+            <div className="h-2 bg-accent" />
+            <div className="px-4 pt-4">
+              <p className="font-display text-[15px] font-semibold leading-tight">{site.name}</p>
+              <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-cream/50">
+                Kartu Kontak
+              </p>
+              <div className="mt-4 space-y-2 font-mono text-[9px] leading-relaxed text-cream/80">
+                <p className="break-all">{site.email}</p>
+                <p>{socials.instagram.label}: {socials.instagram.href.replace('https://', '')}</p>
+                <p>{socials.github.label}: {socials.github.href.replace('https://', '')}</p>
+                <p>{socials.linkedin.label}: {socials.linkedin.href.replace('https://', '')}</p>
+              </div>
+              <div
+                aria-hidden="true"
+                className="mt-4 h-8 w-full opacity-70"
+                style={{
+                  backgroundImage:
+                    'repeating-linear-gradient(90deg, #F3EEE5 0 2px, transparent 2px 5px, #F3EEE5 5px 6px, transparent 6px 10px)',
+                }}
+              />
+            </div>
+            <p className="absolute inset-x-0 bottom-3 text-center font-mono text-[8px] uppercase tracking-[0.16em] text-accent">
+              Ketuk untuk kembali
+            </p>
+          </div>
+        </div>
       </div>
-      <p className="mt-2.5 font-mono text-[8px] uppercase tracking-[0.16em] text-accent">
-        Tarik saya ↗
-      </p>
-    </div>
+    </>
   );
 }
