@@ -8,8 +8,13 @@ const RADIUS = 130;
 export default function HeroSpiderReveal() {
   const revealRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
+  const hideTimer = useRef<number | null>(null);
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (hideTimer.current !== null) {
+      window.clearTimeout(hideTimer.current);
+      hideTimer.current = null;
+    }
     const rect = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
@@ -24,12 +29,17 @@ export default function HeroSpiderReveal() {
     }
   };
 
-  const handlePointerLeave = () => {
+  const hideReveal = () => {
     if (revealRef.current) {
       revealRef.current.style.opacity = '0';
       revealRef.current.style.clipPath = `circle(0px at 50% 50%)`;
     }
     if (glowRef.current) glowRef.current.style.opacity = '0';
+  };
+
+  const handlePointerLeave = () => {
+    if (hideTimer.current !== null) window.clearTimeout(hideTimer.current);
+    hideTimer.current = window.setTimeout(hideReveal, 1400);
   };
 
   return (
@@ -123,6 +133,7 @@ export default function HeroSpiderReveal() {
 
       <div
         className="absolute inset-0 z-30 touch-pan-y"
+        onPointerDown={handlePointerMove}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
       >
