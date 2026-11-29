@@ -8,7 +8,7 @@ export const site = {
   location: 'Indonesia',
   timeZone: 'Asia/Jakarta',
   timeZoneLabel: 'WIB',
-  url: 'https://portofolio-suria.example.com',
+  url: 'https://portofoliosuria.vercel.app',
   tagline: 'Pengembang full-stack membangun aplikasi web yang cepat, skalabel, dan andal.',
   roles: [
     'Pengembang Full Stack',

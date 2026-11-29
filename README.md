@@ -2,7 +2,7 @@
 
 The personal portfolio of **Suria Syaputra Margolang**, a full-stack developer from Indonesia. Built with Next.js 15, React 19, GSAP and Lenis, with a cream paper and warm near-black design accented in vermilion.
 
-**Live site:** [portofolio-suria.example.com](https://portofolio-suria.example.com)
+**Live site:** [portofoliosuria.vercel.app](https://portofoliosuria.vercel.app)
 
 ---
 
