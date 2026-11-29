@@ -13,13 +13,10 @@ declare global {
   }
 }
 
-const PRELOADER_TTL_MS = 12 * 60 * 60 * 1000;
-
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const [instantDone, setInstantDone] = useState(false);
   const [showCursor, setShowCursor] = useState(false);
-  const [quick, setQuick] = useState(false);
 
   useEffect(() => {
     console.log(
@@ -29,16 +26,10 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     );
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let seen = prefersReduced;
-    try {
-      const at = Number(localStorage.getItem('preloader-seen-at') || 0);
-      if (at && Date.now() - at < PRELOADER_TTL_MS) seen = true;
-      else if (at) setQuick(true);
-    } catch {}
 
-    if (!seen) document.body.classList.add('preloader-active');
+    if (!prefersReduced) document.body.classList.add('preloader-active');
 
-    if (seen) {
+    if (prefersReduced) {
       document.documentElement.classList.remove('pl');
       window.__preloaderDone = true;
       document.body.classList.remove('preloader-active');
@@ -69,7 +60,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       {showCursor && <CustomCursor />}
 
       {!instantDone && isLoading && (
-        <GlobalPreloader quick={quick} onReveal={handleReveal} onComplete={handleExitComplete} />
+        <GlobalPreloader onReveal={handleReveal} onComplete={handleExitComplete} />
       )}
 
       <SmoothScrollProvider>
