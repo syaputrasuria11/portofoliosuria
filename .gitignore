@@ -52,3 +52,4 @@ messages.txt
 
 # OCR data yang dipakai saat mengambil teks sertifikat, bukan aset aplikasi
 /eng.traineddata
+/eng.traineddata.gz
