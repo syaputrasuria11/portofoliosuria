@@ -54,7 +54,7 @@ export default function DraggableIdCard() {
       drag.current.maxY = maxY;
       position.current = {
         x: Math.min(maxX, 24),
-        y: Math.min(maxY, Math.max(24, (pr.height - cr.height) / 2)),
+        y: Math.min(maxY, 28),
       };
       el.style.transition = 'transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1)';
       applyPosition();
@@ -125,7 +125,7 @@ export default function DraggableIdCard() {
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className="absolute left-0 top-0 z-30 h-[274px] w-[210px] touch-none select-none [perspective:1000px] cursor-grab active:cursor-grabbing"
+      className="absolute left-0 top-0 z-30 h-[220px] w-[168px] touch-none select-none [perspective:1000px] cursor-grab active:cursor-grabbing"
     >
       <div
         className="relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d]"
@@ -134,30 +134,30 @@ export default function DraggableIdCard() {
         {/* Depan kartu */}
         <div className="absolute inset-0 overflow-hidden rounded-2xl border border-white/25 bg-[#F3EEE5] text-ink shadow-[0_28px_70px_-24px_rgba(0,0,0,0.85)] [backface-visibility:hidden]">
           <div className="h-2 bg-accent" />
-          <div className="relative mx-3 mt-3 h-[122px] overflow-hidden rounded-xl bg-[#E3DACA]">
+          <div className="relative mx-2.5 mt-2.5 h-[100px] overflow-hidden rounded-lg bg-[#E3DACA]">
             <Image
               src="/images/suria-id-photo.png"
               alt="Foto Suria Syaputra Margolang"
               fill
-              sizes="210px"
+              sizes="168px"
               className="object-contain object-top"
             />
           </div>
-          <div className="px-4 pt-3">
-            <p className="font-display text-[15px] font-semibold leading-tight tracking-[-0.03em]">
+          <div className="px-3 pt-2">
+            <p className="font-display text-[12px] font-semibold leading-tight tracking-[-0.03em]">
               {site.name}
             </p>
-            <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-ink/55">
+            <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.16em] text-ink/55">
               Pengembang Full Stack
             </p>
-            <div className="mt-3 flex items-center justify-between border-t border-ink/15 pt-2.5">
-              <span className="font-mono text-[9px] tracking-[0.16em] text-ink/70">ID 2026-SM</span>
-              <span className="rounded-full bg-ink px-2 py-0.5 font-mono text-[8px] uppercase tracking-widest text-cream">
+            <div className="mt-2 flex items-center justify-between border-t border-ink/15 pt-2">
+              <span className="font-mono text-[8px] tracking-[0.14em] text-ink/70">ID 2026-SM</span>
+              <span className="rounded-full bg-ink px-1.5 py-0.5 font-mono text-[7px] uppercase tracking-widest text-cream">
                 Aktif
               </span>
             </div>
           </div>
-          <p className="absolute inset-x-0 bottom-2 text-center font-mono text-[8px] uppercase tracking-[0.16em] text-ink/45">
+          <p className="absolute inset-x-0 bottom-1.5 text-center font-mono text-[7px] uppercase tracking-[0.14em] text-ink/45">
             Ketuk untuk balik
           </p>
         </div>
@@ -165,12 +165,12 @@ export default function DraggableIdCard() {
         {/* Belakang kartu */}
         <div className="absolute inset-0 overflow-hidden rounded-2xl border border-white/20 bg-[#11100E] text-cream shadow-[0_28px_70px_-24px_rgba(0,0,0,0.85)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
           <div className="h-2 bg-accent" />
-          <div className="px-4 pt-4">
-            <p className="font-display text-[15px] font-semibold leading-tight">{site.name}</p>
-            <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-cream/50">
+          <div className="px-3 pt-3">
+            <p className="font-display text-[12px] font-semibold leading-tight">{site.name}</p>
+            <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.14em] text-cream/50">
               Kartu Kontak
             </p>
-            <div className="mt-4 space-y-2 font-mono text-[9px] leading-relaxed text-cream/80">
+            <div className="mt-3 space-y-1.5 font-mono text-[8px] leading-relaxed text-cream/80">
               <p className="break-all">{site.email}</p>
               <p>{socials.instagram.label}: {socials.instagram.href.replace('https://', '')}</p>
               <p>{socials.github.label}: {socials.github.href.replace('https://', '')}</p>
@@ -178,14 +178,14 @@ export default function DraggableIdCard() {
             </div>
             <div
               aria-hidden="true"
-              className="mt-4 h-8 w-full opacity-70"
+              className="mt-3 h-6 w-full opacity-70"
               style={{
                 backgroundImage:
                   'repeating-linear-gradient(90deg, #F3EEE5 0 2px, transparent 2px 5px, #F3EEE5 5px 6px, transparent 6px 10px)',
               }}
             />
           </div>
-          <p className="absolute inset-x-0 bottom-3 text-center font-mono text-[8px] uppercase tracking-[0.16em] text-accent">
+          <p className="absolute inset-x-0 bottom-2 text-center font-mono text-[7px] uppercase tracking-[0.14em] text-accent">
             Ketuk untuk kembali
           </p>
         </div>
