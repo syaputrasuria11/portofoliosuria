@@ -180,16 +180,16 @@ const About = () => {
 
           <div className="grid grid-cols-12 gap-6 md:gap-8 pb-16 md:pb-24 items-stretch">
             <div className="col-span-12 md:col-span-7 lg:col-span-7 flex items-stretch justify-center">
-              <div className="about-image-wrapper relative group w-full max-w-[350px] md:max-w-[600px] lg:max-w-[640px] aspect-[4/5] md:aspect-auto md:h-full bg-elevated-dark rounded-2xl overflow-hidden border border-border-subtler shadow-2xl">
+              <div className="about-image-wrapper relative group w-full max-w-[320px] md:max-w-[540px] lg:max-w-[580px] aspect-[4/5] md:aspect-auto md:h-full bg-elevated-dark rounded-2xl overflow-hidden border border-border-subtler shadow-2xl">
                 <Image
                   src="/images/suria.png"
                   alt="Foto Suria Syaputra Margolang"
                   fill
-                  sizes="(max-width: 768px) 100vw, 640px"
-                  className="object-contain object-bottom origin-bottom scale-[1.18]"
+                  sizes="(max-width: 768px) 100vw, 580px"
+                  className="object-contain object-bottom origin-bottom scale-[0.95]"
                 />
 
-                <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent px-5 pb-12 pt-5 sm:px-7 sm:pt-7">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-ink/90 via-ink/45 to-transparent px-5 pt-12 pb-5 sm:px-7 sm:pb-7">
                   <p className="font-display text-[clamp(1.5rem,3.6vw,2.25rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-cream">
                     Suria{' '}
                     <span className="serif-accent block text-accent">Syaputra Margolang</span>
